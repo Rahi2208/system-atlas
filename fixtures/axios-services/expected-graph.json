@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "axios-services",
+    "stack": {
+      "frontend": "react",
+      "backend": "express"
+    }
+  },
+  "nodes": [
+    {
+      "id": "client:client/src/App.jsx#App",
+      "title": "App",
+      "file": "client/src/App.jsx:4",
+      "kind": "client",
+      "tier": 0,
+      "order": 0,
+      "module": "client"
+    },
+    {
+      "id": "client:client/src/services/items.js#svc.getAll",
+      "title": "svc.getAll()",
+      "file": "client/src/services/items.js:4",
+      "kind": "client",
+      "tier": 0,
+      "order": 1,
+      "module": "client",
+      "meta": {
+        "parsesJson": false
+      }
+    },
+    {
+      "id": "service:server/index.js#app",
+      "title": "Express app",
+      "file": "server/index.js:4",
+      "kind": "service",
+      "tier": 2,
+      "order": 0,
+      "module": "server"
+    },
+    {
+      "id": "route:GET /api/v1/items",
+      "title": "GET /api/v1/items",
+      "file": "server/v1.js:4",
+      "kind": "service",
+      "tier": 2,
+      "order": 1,
+      "module": "server",
+      "meta": {
+        "statuses": [200]
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "request:GET /api/v1/items",
+      "kind": "request",
+      "name": "GET /api/v1/items",
+      "steps": [
+        {
+          "from": "client:client/src/App.jsx#App",
+          "to": "client:client/src/services/items.js#svc.getAll",
+          "label": "call"
+        },
+        {
+          "from": "client:client/src/services/items.js#svc.getAll",
+          "to": "service:server/index.js#app",
+          "label": "GET /api/v1/items"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:GET /api/v1/items",
+          "label": "route"
+        }
+      ]
+    }
+  ]
+}

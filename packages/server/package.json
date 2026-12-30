@@ -1,0 +1,28 @@
+{
+  "name": "@system-atlas/server",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@system-atlas/analyzer": "workspace:*",
+    "@system-atlas/findings": "workspace:*",
+    "@system-atlas/fixer": "workspace:*",
+    "@system-atlas/recorder": "workspace:*",
+    "@system-atlas/runner": "workspace:*",
+    "@system-atlas/schema": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  }
+}

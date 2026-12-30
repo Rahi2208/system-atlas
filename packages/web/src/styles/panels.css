@@ -1,0 +1,147 @@
+/* ===================== work area: map + side panels + edge tabs (M4.3c u21) =====================
+   Ported from the Lovable design (v9 prototype, `.pnl`, `.tabs`, `.outcome`, `.pnav`) onto the existing tokens (light + dark).
+   The work area is exactly the height left under the top bar: the page itself never scrolls (>= 720 px); the map and each panel scroll by themselves. */
+.work{position:relative;flex:1 1 auto;min-height:0;display:flex;overflow:hidden;--pw:min(440px,calc(100% - 48px))}
+
+/* ---- the panels: they lie over the map from their own side; closed = [hidden] (display:none) + inert, still in the DOM */
+.pnl{position:absolute;top:0;bottom:0;z-index:3;width:var(--pw);display:flex;flex-direction:column;background:var(--surface)}
+.pl{left:0;border-right:1px solid var(--line2);box-shadow:16px 0 32px -28px rgba(var(--shc),.45);animation:pslide-l .3s var(--ease)}
+.pr{right:0;border-left:1px solid var(--line2);box-shadow:-16px 0 32px -28px rgba(var(--shc),.45);animation:pslide-r .3s var(--ease)}
+@keyframes pslide-l{from{transform:translateX(-24px);opacity:0}}
+@keyframes pslide-r{from{transform:translateX(24px);opacity:0}}
+.pnl-h{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 12px;min-height:56px;border-bottom:1px solid var(--line)}
+.pnl-h h2{font-family:var(--sans);font-size:16px;font-weight:600;text-align:center}
+.pnl-h .pnav{justify-self:start}
+.pnl-b{flex:1 1 auto;min-height:0;overflow:auto;padding:16px 20px 32px;display:flex;flex-direction:column;gap:14px}
+.pnl-b>*{flex:none;min-width:0}
+.pnav{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:none;background:none;border-radius:var(--r);font:inherit;font-size:13.5px;font-weight:500;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.pnav:hover{color:var(--ink);background:var(--soft)}
+.pnl-b .panel{border:0;padding:0;background:none}
+
+/* ---- edge tabs: a button on the map's left / right edge, moves to the edge of its panel while it is open */
+.edge{position:absolute;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:40px;min-width:40px;min-height:40px;padding:14px 0;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);font:inherit;font-size:13px;font-weight:500;cursor:pointer;box-shadow:0 8px 24px -16px rgba(var(--shc),.5);transition:color .15s,background .15s}
+.edge:hover{color:var(--ink);background:var(--soft)}
+.edge:focus-visible{outline-offset:-4px}
+.edge-l{left:0;border-left:0;border-radius:0 var(--r2) var(--r2) 0}
+.edge-r{right:0;border-right:0;border-radius:var(--r2) 0 0 var(--r2)}
+.edge-t{writing-mode:vertical-rl;letter-spacing:.02em}
+.edge-l .edge-t{transform:rotate(180deg)}
+.edge .spin{width:12px;height:12px;border-radius:50%;border:2px solid var(--sel);border-right-color:transparent;display:inline-block;flex:none;animation:spin .8s linear infinite}
+.work[data-work=open] .edge-l{left:var(--pw)}
+.work[data-result=open] .edge-r{right:var(--pw)}
+
+/* ---- the summary and the tabs of the Results panel */
+.outcome{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line2);border-radius:var(--r2);border-left-width:3px;background:var(--surface)}
+.outcome h3{font-family:var(--sans);font-size:16px;margin-bottom:2px}
+.outcome p{font-size:13.5px;color:var(--ink2)}
+.outcome.bad{border-left-color:var(--bad)}
+.outcome.ok{border-left-color:var(--ok)}
+.outcome.warn{border-left-color:var(--warn)}
+.outcome.run{border-left-color:var(--sel)}
+.outcome.neutral{border-left-color:var(--line2)}
+.tabs{position:sticky;top:-16px;z-index:2;display:flex;gap:2px;margin:4px -20px 0;padding:8px 20px 0;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs [role=tab]{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:none;background:none;font:inherit;font-size:13.5px;font-weight:500;color:var(--mu);cursor:pointer;border-radius:6px 6px 0 0;transition:color .15s,background .15s}
+.tabs [role=tab]:hover{color:var(--ink);background:var(--soft)}
+.tabs [role=tab][aria-selected=true]{color:var(--ink)}
+.tabs [role=tab][aria-selected=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
+.tabs [role=tab]:focus-visible{outline-offset:-3px}
+/* 5.1b: the "new" dot (tab Perubahan, edge tab Hasil): a solid --sel disc, >= 3:1 against its tab in light and dark; the word "baru" is in the accessible name, the disc is aria-hidden; no animation */
+.newdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--sel)}
+.tabs .cnt{font-size:11px;font-weight:600;min-width:18px;height:18px;line-height:16px;padding:0 5px;border-radius:9px;background:var(--soft);border:1px solid var(--line);text-align:center;color:var(--ink2)}
+.tabp{padding-top:4px;min-width:0}
+.tab-empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tab-empty h3{font-family:var(--sans);font-size:15px}
+.tab-empty p{color:var(--ink2);font-size:13.5px}
+.tab-sum{font-size:14px;color:var(--ink)}
+
+/* ---- the Test tab (u22, spec 5.2): number cards, honest line, table per file, failed / flaky tests. Ported from Lovable's `.nums`, `.psec`, `.fails` and tables onto the tokens (light + dark).
+   Nothing here moves or fades: no `transition` / `animation` at all, so reduced motion needs no special case. */
+.tests-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid var(--line);border-radius:var(--r2)}
+.nums>div{padding:10px 12px;min-width:0}
+.nums>div+div{border-left:1px solid var(--line)}
+.nums dt{font-size:12px;color:var(--mu)}
+.nums dd{margin:2px 0 0;font-size:18px;font-weight:600;letter-spacing:-.01em;font-family:var(--display);overflow-wrap:anywhere}
+.psec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.psec+.psec{border-top:1px solid var(--line);padding-top:14px}
+.psec h3{font-family:var(--sans);font-size:13.5px;font-weight:600}
+.honest{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mu)}
+.honest .hl+.hl::before{content:"\00b7";margin-right:12px}
+.diag{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink2);overflow-wrap:anywhere}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r2)}
+.ftable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.ftable th,.ftable td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.ftable thead th{font-size:12px;font-weight:500;color:var(--mu);background:var(--canvas)}
+.ftable tbody tr:last-child>*{border-bottom:none}
+.ftable th[scope=row]{font-weight:400;font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.ftable th:nth-child(2),.ftable td:nth-child(2){width:84px;white-space:nowrap}
+.ftable th:nth-child(3),.ftable td:nth-child(3){width:150px}
+.tbadge{display:inline-block;margin:0 4px 2px 0;padding:0 7px;border-radius:999px;border:1px solid var(--line2);font-size:11.5px;font-weight:600;line-height:1.6;background:var(--soft);color:var(--ink2);cursor:default}
+.tbadge.ok{background:var(--okt);border-color:var(--okb);color:var(--ok-ink)}
+.tbadge.bad{background:var(--badt);border-color:var(--badb);color:var(--bad-ink)}
+.tbadge.warn{background:var(--warnt);border-color:var(--warnb);color:var(--warn-ink)}
+.more{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.okline{font-size:13.5px;font-weight:500;color:var(--ok-ink)}
+.neutral{font-size:13.5px;color:var(--ink2)}
+.fails{display:flex;flex-direction:column;gap:6px;margin:0}
+.fails li{display:flex;gap:8px;padding:9px 11px;border:1px solid var(--badb);border-radius:var(--r2);background:var(--badt)}
+.fails li>svg{flex:none;color:var(--bad);margin-top:3px}
+.fails li>div{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:12.5px}
+.fails b{font-size:12.5px;font-weight:600;color:var(--bad-ink)}
+.fails .mono{font-size:11.5px}
+.fails .msg{white-space:pre-wrap;color:var(--ink)}
+.fails.flakyl li{border-color:var(--warnb);background:var(--warnt)}
+.fails.flakyl b{color:var(--warn-ink)}
+
+/* ---- "Alur yang direkam" (u23, spec 5.3): the flow rows, their steps and browser errors. Ported from Lovable's `.flows` / `.fl` onto the tokens (light + dark).
+   The open/close arrow is a rotated corner of a box (no icon element); nothing here moves or fades (the reduced-motion rule below also turns off the shared button transition). */
+.flows-sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.flows-sec h4{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink2)}
+.flows-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.flows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.flrow{border:1px solid var(--line2);border-radius:var(--r2);background:var(--surface);min-width:0}
+.flrow[data-status=bad]{border-color:var(--badb)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.fl-t{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto 10px;align-items:center;gap:8px;min-width:0;min-height:40px;padding:6px 4px 6px 12px;border:none;border-radius:var(--r2);background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.fl-t:hover{background:var(--canvas)}
+.fl-t:focus-visible{outline-offset:-3px}
+.fl-t::after{content:"";width:6px;height:6px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(-45deg)}
+.fl-t[aria-expanded=true]::after{transform:rotate(45deg)}
+.fl-ic{display:inline-flex;align-items:center;justify-content:center}
+.fl-ic.ok{color:var(--ok)}
+.fl-ic.bad{color:var(--bad)}
+.fl-ic.neutral{color:var(--mu)}
+.fl-n{font-size:13.5px;font-weight:500;overflow-wrap:anywhere}
+.fl-k,.fl-ms{white-space:nowrap}
+.fl-go{margin:4px 8px 4px 0;white-space:nowrap}
+.fl-go:focus-visible{outline-offset:-3px}
+.fl-no{max-width:150px;padding-right:12px;text-align:right}
+.fl-body{display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line);border-radius:0 0 calc(var(--r2) - 1px) calc(var(--r2) - 1px);background:var(--canvas)}
+.fsteps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.st-path{display:block;font-weight:500;overflow-wrap:anywhere}
+.st-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:2px;color:var(--ink2)}
+.st-meta>span:first-child{overflow-wrap:anywhere}
+.fl-body .tbadge{margin:0}
+
+/* ---- narrow windows (< 720 px): a panel covers the whole work area; the edge tabs are out of the way while one is open ("← Peta" closes it) */
+@media (max-width:719.98px){
+  .fl{grid-template-columns:minmax(0,1fr)}
+  .fl-go{justify-self:start;margin:0 0 8px 12px}
+  .fl-no{max-width:none;padding:0 12px 8px;text-align:left}
+  .work{--pw:100%}
+  .pnl{border:0;box-shadow:none}
+  .work[data-work=open] .edge,.work[data-result=open] .edge{visibility:hidden}
+  .work[data-work=open] .edge-l{left:0}
+  .work[data-result=open] .edge-r{right:0}
+  .pnl-b{padding:14px 12px 28px}
+  .tabs{margin-inline:-12px;padding-inline:12px}
+}
+
+/* ---- reduced motion: nothing slides, fades or animates in these parts (the global rule only shortens it) */
+@media (prefers-reduced-motion:reduce){
+  .pnl,.pnl *,.edge,.edge *,.pnav,.tabs [role=tab],.flows-sec,.flows-sec *{animation:none!important;transition:none!important}
+}
+
+/* ---- the bar above the map (flow picker, tools, hint) and the floating card take their room from --il / --ir: the widths the open panels cover,
+   written by app.tsx from the ONE calculation in ui/insets.ts (the same numbers `fit` and `reveal` use). Below 720 px both are 0 (a panel covers all). */
+.map-bar,.map-hint{padding-left:calc(var(--il,0px) + 12px);padding-right:calc(var(--ir,0px) + 12px)}

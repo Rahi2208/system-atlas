@@ -1,0 +1,9 @@
+{
+  "name": "unsupported-stack",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "fastify": "^5.0.0",
+    "vue": "^3.5.0"
+  }
+}

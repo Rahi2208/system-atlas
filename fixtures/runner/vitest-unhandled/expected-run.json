@@ -1,0 +1,65 @@
+{
+  "_comment": "U01 spec section 5.1 and fixture source.",
+  "fixture": "vitest-unhandled",
+  "runner": "vitest",
+  "exitCode": 1,
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 2,
+    "pass": 2,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/late.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/late.test.js::late error schedules an error that nobody catches",
+      "file": "test/late.test.js",
+      "fullName": "late error schedules an error that nobody catches",
+      "ancestors": [
+        "late error"
+      ],
+      "title": "schedules an error that nobody catches",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "id": "test/late.test.js::late error waits, so the late error fires while the file is still running",
+      "file": "test/late.test.js",
+      "fullName": "late error waits, so the late error fires while the file is still running",
+      "ancestors": [
+        "late error"
+      ],
+      "title": "waits, so the late error fires while the file is still running",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "include": [
+      {
+        "code": "run.exitNonZero",
+        "severity": "error",
+        "count": 1
+      }
+    ],
+    "forbidCodes": [
+      "file.failed",
+      "file.flaky"
+    ]
+  },
+  "derivedSuccess": false
+}

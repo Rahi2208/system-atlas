@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "unsupported-stack",
+    "stack": {
+      "frontend": null,
+      "backend": null
+    }
+  },
+  "nodes": [],
+  "flows": []
+}

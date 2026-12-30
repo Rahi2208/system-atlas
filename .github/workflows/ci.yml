@@ -1,0 +1,112 @@
+# Decision S9: Linux on every push.
+# Windows + macOS only on pull requests to main and on manual runs (they cost more on a private repo).
+# Decision M2-9: Linux runs Node 22 and 26. Windows and macOS run Node 26 only.
+name: ci
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 26]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      # fixtures/* are not workspace members, so they are never installed (spec E19)
+      - run: pnpm install --frozen-lockfile
+      # M3.3a CI fix: Ubuntu 24.04 runners may block unprivileged user namespaces (AppArmor), and then the Chromium
+      # sandbox cannot start. The sandbox stays ON; this only changes the ephemeral runner VM. It prints the values first.
+      - name: Allow unprivileged user namespaces for the Chromium sandbox (Linux runner)
+        shell: bash
+        run: |
+          sysctl kernel.apparmor_restrict_unprivileged_userns || true
+          cat /proc/sys/kernel/unprivileged_userns_clone || true
+          uname -r
+          cat /etc/os-release | head -3
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            sysctl kernel.apparmor_restrict_unprivileged_userns || true
+          fi
+      # M3.3a: the recorder drives a real Chromium (playwright-core, exact pin). The browser folder is cached per OS and per Playwright version.
+      - name: Playwright version
+        id: pw
+        shell: bash
+        run: echo "version=$(node -p "require('./packages/recorder/package.json').dependencies['playwright-core']")" >> "$GITHUB_OUTPUT"
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      # --with-deps also installs the system libraries (apt); a cached browser is not downloaded again
+      - run: pnpm --filter @system-atlas/recorder exec playwright-core install --with-deps chromium
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+
+  windows-macos:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      # better-sqlite3 ships its prebuilt binaries inside the package, but its binding.gyp makes pnpm run
+      # `node-gyp rebuild` anyway. The node-gyp bundled in pnpm 10.28.0 (11.5.0) does not know the Visual Studio 2026
+      # (version 18) on the runner. node-gyp 13 does (find-visualstudio.js). pnpm uses `npm_config_node_gyp` when set.
+      - name: Newer node-gyp for the better-sqlite3 install (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/node-gyp" --ignore-scripts --no-audit --no-fund node-gyp@13.1.0
+          echo "npm_config_node_gyp=$RUNNER_TEMP/node-gyp/node_modules/node-gyp/bin/node-gyp.js" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile
+      # M3.3a: Chromium for the recorder, cached per OS and per Playwright version (same as the Linux job)
+      - name: Playwright version
+        id: pw
+        shell: bash
+        run: echo "version=$(node -p "require('./packages/recorder/package.json').dependencies['playwright-core']")" >> "$GITHUB_OUTPUT"
+      - name: Cache Chromium (macOS)
+        if: runner.os == 'macOS'
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      - name: Cache Chromium (Windows)
+        if: runner.os == 'Windows'
+        uses: actions/cache@v4
+        with:
+          path: ~\AppData\Local\ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      - run: pnpm --filter @system-atlas/recorder exec playwright-core install chromium
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test

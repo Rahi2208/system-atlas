@@ -1,0 +1,10 @@
+{
+  "name": "unsupported-runner-react-scripts",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "react-scripts test"
+  },
+  "devDependencies": { "react-scripts": "^5.0.1" }
+}

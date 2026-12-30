@@ -1,0 +1,32 @@
+{
+  "_comment": "spec M2.2 row no-tests + E1. exitCode not specified.",
+  "fixture": "no-tests",
+  "runner": "vitest",
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 0,
+    "tests": 0,
+    "pass": 0,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [],
+  "tests": [],
+  "diagnostics": {
+    "include": [
+      {
+        "code": "tests.none",
+        "severity": "info"
+      }
+    ],
+    "forbidSeverities": [
+      "warn",
+      "error"
+    ]
+  },
+  "derivedSuccess": true
+}

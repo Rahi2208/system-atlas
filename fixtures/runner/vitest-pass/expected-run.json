@@ -1,0 +1,75 @@
+{
+  "_comment": "spec M2.2 row vitest-pass + test/math.test.js",
+  "fixture": "vitest-pass",
+  "runner": "vitest",
+  "exitCode": 0,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 3,
+    "pass": 3,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/math.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/math.test.js::math adds",
+      "file": "test/math.test.js",
+      "fullName": "math adds",
+      "ancestors": [
+        "math"
+      ],
+      "title": "adds",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "id": "test/math.test.js::math nested multiplies",
+      "file": "test/math.test.js",
+      "fullName": "math nested multiplies",
+      "ancestors": [
+        "math",
+        "nested"
+      ],
+      "title": "multiplies",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "id": "test/math.test.js::math nested deeper subtracts",
+      "file": "test/math.test.js",
+      "fullName": "math nested deeper subtracts",
+      "ancestors": [
+        "math",
+        "nested",
+        "deeper"
+      ],
+      "title": "subtracts",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "forbidSeverities": [
+      "warn",
+      "error"
+    ]
+  },
+  "derivedSuccess": true
+}

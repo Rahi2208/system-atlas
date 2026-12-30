@@ -1,0 +1,23 @@
+/* Design tokens: the subset of the v9 prototype's styles that the web UI uses (light + dark). Same names, same values. */
+:root{
+  --bg:#FFFFFF;--surface:#FFFFFF;--canvas:#FAFAFB;--soft:#F5F6F8;--ink:#15171C;--ink-h:#2D313B;--ink2:#3A3F4B;--mu:#5E6573;--on-ink:#FFFFFF;
+  --line:#E3E5EA;--line2:#CDD1D8;--line3:#B5BAC3;
+  --sel:#2B59D9;--selt:#EAF0FD;--selb:#BCCBF2;
+  --bad:#C2302A;--badt:#FCEEED;--badb:#F0C4C1;--bad-ink:#8E211C;
+  --ok:#1C7A50;--okt:#EBF5EF;--okb:#BFDCCB;--ok-ink:#155C3C;
+  --warn:#985700;--warnt:#FBF2E2;--warnb:#EBCF9F;--warn-ink:#6B3C00;
+  --shc:21,23,28;
+  --sans:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Red Hat Display","Red Hat Text",system-ui,sans-serif;--mono:"Red Hat Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:6px;--r2:8px;--ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#0E1014;--surface:#171A20;--canvas:#111318;--soft:#1F232B;--ink:#E8EAEE;--ink-h:#FFFFFF;--ink2:#BDC2CC;--mu:#8E95A2;--on-ink:#0E1014;
+  --line:#272B33;--line2:#363B45;--line3:#4A505C;
+  --sel:#7896F8;--selt:#1B2443;--selb:#34467E;
+  --bad:#F2675F;--badt:#2C1716;--badb:#5C2A27;--bad-ink:#F7A7A1;
+  --ok:#4CBD88;--okt:#132519;--okb:#28553D;--ok-ink:#9EDDBD;
+  --warn:#E4A647;--warnt:#2A2113;--warnb:#5A4524;--warn-ink:#F2C57A;
+  --shc:0,0,0;
+  color-scheme:dark;
+}

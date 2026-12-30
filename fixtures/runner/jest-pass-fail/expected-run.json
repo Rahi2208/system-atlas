@@ -1,0 +1,99 @@
+{
+  "_comment": "spec M2.2 row jest-pass-fail + M2-7 + the two test files",
+  "fixture": "jest-pass-fail",
+  "runner": "jest",
+  "exitCode": 1,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 2,
+    "tests": 4,
+    "pass": 3,
+    "flaky": 0,
+    "fail": 1,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/calc.test.js",
+      "status": "failed"
+    },
+    {
+      "file": "test/other.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/calc.test.js::calc adds",
+      "file": "test/calc.test.js",
+      "fullName": "calc adds",
+      "ancestors": [
+        "calc"
+      ],
+      "title": "adds",
+      "status": "pass",
+      "attempts": [
+        "passed",
+        "passed",
+        "passed"
+      ]
+    },
+    {
+      "id": "test/calc.test.js::calc nested subtracts",
+      "file": "test/calc.test.js",
+      "fullName": "calc nested subtracts",
+      "ancestors": [
+        "calc",
+        "nested"
+      ],
+      "title": "subtracts",
+      "status": "pass",
+      "attempts": [
+        "passed",
+        "passed",
+        "passed"
+      ]
+    },
+    {
+      "id": "test/calc.test.js::calc nested always fails",
+      "file": "test/calc.test.js",
+      "fullName": "calc nested always fails",
+      "ancestors": [
+        "calc",
+        "nested"
+      ],
+      "title": "always fails",
+      "status": "fail",
+      "attempts": [
+        "failed",
+        "failed",
+        "failed"
+      ]
+    },
+    {
+      "id": "test/other.test.js::other passes",
+      "file": "test/other.test.js",
+      "fullName": "other passes",
+      "ancestors": [
+        "other"
+      ],
+      "title": "passes",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "forbidCodes": [
+      "run.timeout",
+      "run.reportMissing",
+      "file.error",
+      "source.changed"
+    ]
+  },
+  "derivedSuccess": false
+}

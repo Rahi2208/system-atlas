@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "isolation": "none",
+  "cpuEnforced": false,
+  "memoryEnforced": false,
+  "networkBlocked": "best-effort",
+  "guard": "best-effort",
+  "guardNotCovered": [
+    "speculation-prefetch",
+    "worker-websocket",
+    "reporting-delivery",
+    "webrtc-network",
+    "webtransport-network",
+    "navigation-bare-tcp",
+    "shared-worker-hops"
+  ],
+  "pageApisRemoved": [
+    "SharedWorker",
+    "WebSocketStream",
+    "RTCPeerConnection",
+    "webkitRTCPeerConnection",
+    "WebTransport"
+  ],
+  "workerApisRemoved": [
+    "WebSocket",
+    "WebSocketStream",
+    "WebTransport"
+  ],
+  "browserSandbox": true,
+  "actions": [
+    {
+      "id": "a1",
+      "kind": "submit",
+      "label": "send",
+      "selector": "role=button[name=\"send\"] >> nth=0"
+    },
+    {
+      "id": "a2",
+      "kind": "click",
+      "label": "delete",
+      "selector": "role=button[name=\"delete\"] >> nth=0"
+    }
+  ],
+  "flows": [
+    {
+      "actionId": "a1",
+      "flowId": "request:POST /api/messages",
+      "steps": [
+        {
+          "from": "client:client/src/MessageForm.jsx#MessageForm",
+          "to": "client:client/src/api.js#sendMessage",
+          "label": "call",
+          "durationMs": 5,
+          "status": "ok",
+          "link": "trace"
+        },
+        {
+          "from": "client:client/src/api.js#sendMessage",
+          "to": "service:server/index.js#app",
+          "label": "POST /api/messages",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 201,
+          "link": "trace"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:POST /api/messages",
+          "label": "route",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 201,
+          "link": "trace"
+        },
+        {
+          "from": "route:POST /api/messages",
+          "to": "db:sqlite#messages",
+          "label": "INSERT",
+          "durationMs": 5,
+          "status": "ok",
+          "link": "trace"
+        }
+      ],
+      "clientErrors": []
+    },
+    {
+      "actionId": "a1",
+      "flowId": "request:GET /api/messages",
+      "steps": [
+        {
+          "from": "client:client/src/MessageList.jsx#MessageList",
+          "to": "client:client/src/api.js#getMessages",
+          "label": "call",
+          "durationMs": 5,
+          "status": "ok",
+          "link": "trace"
+        },
+        {
+          "from": "client:client/src/api.js#getMessages",
+          "to": "service:server/index.js#app",
+          "label": "GET /api/messages",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 200,
+          "link": "trace"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:GET /api/messages",
+          "label": "route",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 200,
+          "link": "trace"
+        },
+        {
+          "from": "route:GET /api/messages",
+          "to": "db:sqlite#messages",
+          "label": "SELECT",
+          "durationMs": 5,
+          "status": "ok",
+          "link": "trace"
+        }
+      ],
+      "clientErrors": []
+    },
+    {
+      "actionId": "a2",
+      "flowId": "request:DELETE /api/messages/:id",
+      "steps": [
+        {
+          "from": "client:client/src/MessageList.jsx#MessageList",
+          "to": "client:client/src/api.js#deleteMessage",
+          "label": "call",
+          "durationMs": 5,
+          "status": "ok",
+          "link": "trace"
+        },
+        {
+          "from": "client:client/src/api.js#deleteMessage",
+          "to": "service:server/index.js#app",
+          "label": "DELETE /api/messages/:id",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 204,
+          "link": "trace"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:DELETE /api/messages/:id",
+          "label": "route",
+          "durationMs": 5,
+          "status": "ok",
+          "httpStatus": 204,
+          "link": "trace"
+        },
+        {
+          "from": "route:DELETE /api/messages/:id",
+          "to": "db:sqlite#messages",
+          "label": "DELETE",
+          "durationMs": 5,
+          "status": "ok",
+          "link": "trace"
+        }
+      ],
+      "clientErrors": [
+        {
+          "message": "SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input",
+          "file": "client/src/api.js",
+          "line": 18,
+          "nodeId": "client:client/src/api.js#deleteMessage"
+        }
+      ]
+    }
+  ],
+  "health": [
+    {
+      "nodeId": "client:client/src/App.jsx#App",
+      "status": "unseen",
+      "hits": 0
+    },
+    {
+      "nodeId": "client:client/src/MessageForm.jsx#MessageForm",
+      "status": "ok",
+      "hits": 1,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "client:client/src/MessageList.jsx#MessageList",
+      "status": "ok",
+      "hits": 2,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "client:client/src/api.js#getMessages",
+      "status": "ok",
+      "hits": 2,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "client:client/src/api.js#sendMessage",
+      "status": "ok",
+      "hits": 2,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "client:client/src/api.js#deleteMessage",
+      "status": "error",
+      "hits": 3,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "service:server/index.js#app",
+      "status": "ok",
+      "hits": 6,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "route:GET /api/messages",
+      "status": "ok",
+      "hits": 2,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "route:POST /api/messages",
+      "status": "ok",
+      "hits": 2,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "route:DELETE /api/messages/:id",
+      "status": "ok",
+      "hits": 2,
+      "p95Ms": 5
+    },
+    {
+      "nodeId": "db:sqlite#messages",
+      "status": "ok",
+      "hits": 3,
+      "p95Ms": 5
+    }
+  ],
+  "truncated": false,
+  "diagnostics": []
+}

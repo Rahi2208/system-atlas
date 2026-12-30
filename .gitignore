@@ -1,0 +1,10 @@
+node_modules/
+*.png
+!docs/media/*.png
+.env
+.env.*
+.DS_Store
+dist/
+.system-atlas/
+*.tsbuildinfo
+!fixtures/**/.system-atlas/

@@ -1,0 +1,69 @@
+{
+  "_comment": "U01 spec section 5.1 and fixture source.",
+  "fixture": "vitest-hook-flaky",
+  "runner": "vitest",
+  "exitCode": 1,
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 2,
+    "pass": 2,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/hook.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/hook.test.js::hook flaky first",
+      "file": "test/hook.test.js",
+      "fullName": "hook flaky first",
+      "ancestors": [
+        "hook flaky"
+      ],
+      "title": "first",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ],
+      "attemptNumbers": [
+        2
+      ]
+    },
+    {
+      "id": "test/hook.test.js::hook flaky second",
+      "file": "test/hook.test.js",
+      "fullName": "hook flaky second",
+      "ancestors": [
+        "hook flaky"
+      ],
+      "title": "second",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ],
+      "attemptNumbers": [
+        2
+      ]
+    }
+  ],
+  "diagnostics": {
+    "exact": [
+      {
+        "code": "file.flaky",
+        "severity": "warn",
+        "args": [
+          "test/hook.test.js"
+        ]
+      }
+    ]
+  },
+  "derivedSuccess": true
+}

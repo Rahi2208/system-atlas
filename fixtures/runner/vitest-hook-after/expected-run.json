@@ -1,0 +1,52 @@
+{
+  "_comment": "U01 spec section 5.1 and fixture source.",
+  "fixture": "vitest-hook-after",
+  "runner": "vitest",
+  "exitCode": 1,
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 1,
+    "pass": 1,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/hook.test.js",
+      "status": "failed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/hook.test.js::hook after passes",
+      "file": "test/hook.test.js",
+      "fullName": "hook after passes",
+      "ancestors": [
+        "hook after"
+      ],
+      "title": "passes",
+      "status": "pass",
+      "attempts": [
+        "passed",
+        "passed",
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "exact": [
+      {
+        "code": "file.failed",
+        "severity": "error",
+        "args": [
+          "test/hook.test.js"
+        ]
+      }
+    ]
+  },
+  "derivedSuccess": false
+}

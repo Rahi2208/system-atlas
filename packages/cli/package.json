@@ -1,0 +1,26 @@
+{
+  "name": "@system-atlas/cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "system-atlas": "./src/bin.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@system-atlas/server": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  }
+}

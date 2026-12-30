@@ -1,0 +1,98 @@
+{
+  "_comment": "spec M2.2 row vitest-env (all pass) + test/env.test.js",
+  "fixture": "vitest-env",
+  "runner": "vitest",
+  "exitCode": 0,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 5,
+    "pass": 5,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/env.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/env.test.js::scrubbed environment SECRET_TOKEN from the parent is not set",
+      "file": "test/env.test.js",
+      "fullName": "scrubbed environment SECRET_TOKEN from the parent is not set",
+      "ancestors": [
+        "scrubbed environment"
+      ],
+      "title": "SECRET_TOKEN from the parent is not set",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "id": "test/env.test.js::scrubbed environment NODE_OPTIONS is not set",
+      "file": "test/env.test.js",
+      "fullName": "scrubbed environment NODE_OPTIONS is not set",
+      "ancestors": [
+        "scrubbed environment"
+      ],
+      "title": "NODE_OPTIONS is not set",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "id": "test/env.test.js::scrubbed environment .env is not in the copy",
+      "file": "test/env.test.js",
+      "fullName": "scrubbed environment .env is not in the copy",
+      "ancestors": [
+        "scrubbed environment"
+      ],
+      "title": ".env is not in the copy",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "id": "test/env.test.js::scrubbed environment HOME points inside the copy",
+      "file": "test/env.test.js",
+      "fullName": "scrubbed environment HOME points inside the copy",
+      "ancestors": [
+        "scrubbed environment"
+      ],
+      "title": "HOME points inside the copy",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "id": "test/env.test.js::scrubbed environment TMPDIR points inside the copy",
+      "file": "test/env.test.js",
+      "fullName": "scrubbed environment TMPDIR points inside the copy",
+      "ancestors": [
+        "scrubbed environment"
+      ],
+      "title": "TMPDIR points inside the copy",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "forbidSeverities": [
+      "warn",
+      "error"
+    ]
+  },
+  "derivedSuccess": true
+}

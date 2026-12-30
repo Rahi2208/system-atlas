@@ -1,0 +1,44 @@
+{
+  "_comment": "spec amendment A-3 (round 5) + fixture vitest-leftover/test/leftover.test.js: one PASSING test that leaves a normal child behind. Written from the spec text and the fixture source, not from runner output. The child must be gone after runTests returns (checked by PID in process-leftover tests).",
+  "fixture": "vitest-leftover",
+  "runner": "vitest",
+  "exitCode": 0,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 1,
+    "pass": 1,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/leftover.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/leftover.test.js::passes and leaves a sleeping child",
+      "file": "test/leftover.test.js",
+      "fullName": "passes and leaves a sleeping child",
+      "ancestors": [],
+      "title": "passes and leaves a sleeping child",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "forbidSeverities": [
+      "warn",
+      "error"
+    ]
+  },
+  "derivedSuccess": true
+}

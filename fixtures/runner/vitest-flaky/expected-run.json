@@ -1,0 +1,63 @@
+{
+  "_comment": "spec M2.2 row vitest-flaky + M2-7 + test/flaky.test.js. A-6 (round 5): a file's status is the status of its LAST attempt, so the file whose only failing test turned flaky ends 'passed'.",
+  "fixture": "vitest-flaky",
+  "runner": "vitest",
+  "exitCode": 1,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 2,
+    "pass": 1,
+    "flaky": 1,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/flaky.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/flaky.test.js::flaky always passes",
+      "file": "test/flaky.test.js",
+      "fullName": "flaky always passes",
+      "ancestors": [
+        "flaky"
+      ],
+      "title": "always passes",
+      "status": "pass",
+      "attempts": [
+        "passed",
+        "passed"
+      ]
+    },
+    {
+      "id": "test/flaky.test.js::flaky fails once, then passes",
+      "file": "test/flaky.test.js",
+      "fullName": "flaky fails once, then passes",
+      "ancestors": [
+        "flaky"
+      ],
+      "title": "fails once, then passes",
+      "status": "flaky",
+      "attempts": [
+        "failed",
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "forbidCodes": [
+      "run.timeout",
+      "run.reportMissing",
+      "file.error",
+      "source.changed"
+    ]
+  },
+  "derivedSuccess": true
+}

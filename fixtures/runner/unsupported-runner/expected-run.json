@@ -1,0 +1,32 @@
+{
+  "_comment": "spec M2.2 row unsupported-runner: runner.unsupported args ['mocha'], run stops",
+  "fixture": "unsupported-runner",
+  "runner": null,
+  "exitCode": null,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 0,
+    "tests": 0,
+    "pass": 0,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [],
+  "tests": [],
+  "diagnostics": {
+    "exact": [
+      {
+        "code": "runner.unsupported",
+        "severity": "error",
+        "args": [
+          "mocha"
+        ]
+      }
+    ]
+  },
+  "derivedSuccess": false
+}

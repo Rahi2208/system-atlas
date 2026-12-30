@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "team-chat",
+    "stack": {
+      "frontend": "react",
+      "backend": "express"
+    }
+  },
+  "nodes": [
+    {
+      "id": "client:client/src/App.jsx#App",
+      "title": "App",
+      "file": "client/src/App.jsx:5",
+      "kind": "client",
+      "tier": 0,
+      "order": 0,
+      "module": "client"
+    },
+    {
+      "id": "client:client/src/MessageForm.jsx#MessageForm",
+      "title": "MessageForm",
+      "file": "client/src/MessageForm.jsx:4",
+      "kind": "client",
+      "tier": 0,
+      "order": 1,
+      "module": "client"
+    },
+    {
+      "id": "client:client/src/MessageList.jsx#MessageList",
+      "title": "MessageList",
+      "file": "client/src/MessageList.jsx:4",
+      "kind": "client",
+      "tier": 0,
+      "order": 2,
+      "module": "client"
+    },
+    {
+      "id": "client:client/src/api.js#getMessages",
+      "title": "getMessages()",
+      "file": "client/src/api.js:1",
+      "kind": "client",
+      "tier": 0,
+      "order": 3,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    },
+    {
+      "id": "client:client/src/api.js#sendMessage",
+      "title": "sendMessage()",
+      "file": "client/src/api.js:6",
+      "kind": "client",
+      "tier": 0,
+      "order": 4,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    },
+    {
+      "id": "client:client/src/api.js#deleteMessage",
+      "title": "deleteMessage()",
+      "file": "client/src/api.js:15",
+      "kind": "client",
+      "tier": 0,
+      "order": 5,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    },
+    {
+      "id": "service:server/index.js#app",
+      "title": "Express app",
+      "file": "server/index.js:4",
+      "kind": "service",
+      "tier": 2,
+      "order": 0,
+      "module": "server"
+    },
+    {
+      "id": "route:GET /api/messages",
+      "title": "GET /api/messages",
+      "file": "server/routes.js:6",
+      "kind": "service",
+      "tier": 2,
+      "order": 1,
+      "module": "server",
+      "meta": {
+        "statuses": []
+      }
+    },
+    {
+      "id": "route:POST /api/messages",
+      "title": "POST /api/messages",
+      "file": "server/routes.js:11",
+      "kind": "service",
+      "tier": 2,
+      "order": 2,
+      "module": "server",
+      "meta": {
+        "statuses": [
+          201
+        ]
+      }
+    },
+    {
+      "id": "route:DELETE /api/messages/:id",
+      "title": "DELETE /api/messages/:id",
+      "file": "server/routes.js:17",
+      "kind": "service",
+      "tier": 2,
+      "order": 3,
+      "module": "server",
+      "meta": {
+        "statuses": [
+          204
+        ]
+      }
+    },
+    {
+      "id": "db:sqlite#messages",
+      "title": "messages",
+      "file": "sqlite",
+      "kind": "db",
+      "tier": 4,
+      "order": 0,
+      "module": "data"
+    }
+  ],
+  "flows": [
+    {
+      "id": "request:GET /api/messages",
+      "kind": "request",
+      "name": "GET /api/messages",
+      "steps": [
+        {
+          "from": "client:client/src/MessageList.jsx#MessageList",
+          "to": "client:client/src/api.js#getMessages",
+          "label": "call"
+        },
+        {
+          "from": "client:client/src/api.js#getMessages",
+          "to": "service:server/index.js#app",
+          "label": "GET /api/messages"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:GET /api/messages",
+          "label": "route"
+        },
+        {
+          "from": "route:GET /api/messages",
+          "to": "db:sqlite#messages",
+          "label": "SELECT"
+        }
+      ]
+    },
+    {
+      "id": "request:POST /api/messages",
+      "kind": "request",
+      "name": "POST /api/messages",
+      "steps": [
+        {
+          "from": "client:client/src/MessageForm.jsx#MessageForm",
+          "to": "client:client/src/api.js#sendMessage",
+          "label": "call"
+        },
+        {
+          "from": "client:client/src/api.js#sendMessage",
+          "to": "service:server/index.js#app",
+          "label": "POST /api/messages"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:POST /api/messages",
+          "label": "route"
+        },
+        {
+          "from": "route:POST /api/messages",
+          "to": "db:sqlite#messages",
+          "label": "INSERT"
+        }
+      ]
+    },
+    {
+      "id": "request:DELETE /api/messages/:id",
+      "kind": "request",
+      "name": "DELETE /api/messages/:id",
+      "steps": [
+        {
+          "from": "client:client/src/MessageList.jsx#MessageList",
+          "to": "client:client/src/api.js#deleteMessage",
+          "label": "call"
+        },
+        {
+          "from": "client:client/src/api.js#deleteMessage",
+          "to": "service:server/index.js#app",
+          "label": "DELETE /api/messages/:id"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:DELETE /api/messages/:id",
+          "label": "route"
+        },
+        {
+          "from": "route:DELETE /api/messages/:id",
+          "to": "db:sqlite#messages",
+          "label": "DELETE"
+        }
+      ]
+    },
+    {
+      "id": "render:App",
+      "kind": "render",
+      "name": "App",
+      "steps": [
+        {
+          "from": "client:client/src/App.jsx#App",
+          "to": "client:client/src/MessageList.jsx#MessageList",
+          "label": "render"
+        },
+        {
+          "from": "client:client/src/App.jsx#App",
+          "to": "client:client/src/MessageForm.jsx#MessageForm",
+          "label": "render"
+        }
+      ]
+    }
+  ]
+}

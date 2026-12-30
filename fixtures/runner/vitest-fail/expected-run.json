@@ -1,0 +1,80 @@
+{
+  "_comment": "spec M2.2 row vitest-fail + M2-7 + test/mixed.test.js",
+  "fixture": "vitest-fail",
+  "runner": "vitest",
+  "exitCode": 1,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 3,
+    "pass": 2,
+    "flaky": 0,
+    "fail": 1,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/mixed.test.js",
+      "status": "failed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/mixed.test.js::mixed passes one",
+      "file": "test/mixed.test.js",
+      "fullName": "mixed passes one",
+      "ancestors": [
+        "mixed"
+      ],
+      "title": "passes one",
+      "status": "pass",
+      "attempts": [
+        "passed",
+        "passed",
+        "passed"
+      ]
+    },
+    {
+      "id": "test/mixed.test.js::mixed passes two",
+      "file": "test/mixed.test.js",
+      "fullName": "mixed passes two",
+      "ancestors": [
+        "mixed"
+      ],
+      "title": "passes two",
+      "status": "pass",
+      "attempts": [
+        "passed",
+        "passed",
+        "passed"
+      ]
+    },
+    {
+      "id": "test/mixed.test.js::mixed always fails",
+      "file": "test/mixed.test.js",
+      "fullName": "mixed always fails",
+      "ancestors": [
+        "mixed"
+      ],
+      "title": "always fails",
+      "status": "fail",
+      "attempts": [
+        "failed",
+        "failed",
+        "failed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "forbidCodes": [
+      "run.timeout",
+      "run.reportMissing",
+      "file.error",
+      "source.changed"
+    ]
+  },
+  "derivedSuccess": false
+}

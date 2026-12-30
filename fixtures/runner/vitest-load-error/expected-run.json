@@ -1,0 +1,58 @@
+{
+  "_comment": "spec M2.2 row vitest-load-error + M2-12. exitCode not specified.",
+  "fixture": "vitest-load-error",
+  "runner": "vitest",
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 2,
+    "tests": 1,
+    "pass": 1,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/broken.test.js",
+      "status": "error"
+    },
+    {
+      "file": "test/ok.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/ok.test.js::works",
+      "file": "test/ok.test.js",
+      "fullName": "works",
+      "ancestors": [],
+      "title": "works",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "include": [
+      {
+        "code": "file.error",
+        "severity": "error",
+        "args": [
+          "test/broken.test.js"
+        ],
+        "count": 1
+      }
+    ],
+    "forbidCodes": [
+      "run.reportMissing",
+      "tests.none",
+      "run.timeout"
+    ]
+  },
+  "derivedSuccess": false
+}

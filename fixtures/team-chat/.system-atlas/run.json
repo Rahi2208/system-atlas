@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "processes": [
+    { "name": "server", "cwd": "server", "script": "start", "port": 3001, "readyPath": "/api/messages" },
+    { "name": "client", "cwd": "client", "script": "dev", "port": 5173, "readyPath": "/", "trace": false }
+  ],
+  "baseUrl": "http://127.0.0.1:5173"
+}

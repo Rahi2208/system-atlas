@@ -1,0 +1,10 @@
+export { applyCandidate } from './transform.ts';
+export type { CandidateId, TransformResult } from './transform.ts';
+export { oneHunk } from './hunk.ts';
+export type { DiffLine } from './hunk.ts';
+export { verifyCandidate, verifyFinding } from './verify.ts';
+export type { VerifyDeps, VerifyOptions, VerifyOutput, VerifyStep } from './verify.ts';
+export { applyAttempt } from './apply.ts';
+export type { ApplyOptions, ApplyResult } from './apply.ts';
+export type { GitDeps } from './git.ts';
+export { checkTarget, isSafeRelPath } from './paths.ts';

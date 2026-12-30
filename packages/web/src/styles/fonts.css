@@ -1,0 +1,9 @@
+/* B12: the fonts are bundled (offline). Only the latin subset, only woff2 (the server's file table has no woff). The bare package paths are
+   resolved by Vite, which copies the files into dist/assets with a hash. */
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:400;font-display:swap;src:url('@fontsource/red-hat-text/files/red-hat-text-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:500;font-display:swap;src:url('@fontsource/red-hat-text/files/red-hat-text-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:600;font-display:swap;src:url('@fontsource/red-hat-text/files/red-hat-text-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:600;font-display:swap;src:url('@fontsource/red-hat-display/files/red-hat-display-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:700;font-display:swap;src:url('@fontsource/red-hat-display/files/red-hat-display-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:"Red Hat Mono";font-style:normal;font-weight:400;font-display:swap;src:url('@fontsource/red-hat-mono/files/red-hat-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:"Red Hat Mono";font-style:normal;font-weight:500;font-display:swap;src:url('@fontsource/red-hat-mono/files/red-hat-mono-latin-500-normal.woff2') format('woff2')}

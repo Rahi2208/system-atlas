@@ -1,0 +1,65 @@
+{
+  "_comment": "spec M2.2 last row; rootDir = fixtures/team-chat/client; src/api.test.js (the 204 test fails on purpose) + M2-7",
+  "fixture": "team-chat",
+  "runner": "vitest",
+  "exitCode": 1,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": false,
+  "totals": {
+    "files": 1,
+    "tests": 2,
+    "pass": 1,
+    "flaky": 0,
+    "fail": 1,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "src/api.test.js",
+      "status": "failed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "src/api.test.js::api getMessages returns the list from the server",
+      "file": "src/api.test.js",
+      "fullName": "api getMessages returns the list from the server",
+      "ancestors": [
+        "api"
+      ],
+      "title": "getMessages returns the list from the server",
+      "status": "pass",
+      "attempts": [
+        "passed",
+        "passed",
+        "passed"
+      ]
+    },
+    {
+      "id": "src/api.test.js::api deleteMessage works when the server answers 204",
+      "file": "src/api.test.js",
+      "fullName": "api deleteMessage works when the server answers 204",
+      "ancestors": [
+        "api"
+      ],
+      "title": "deleteMessage works when the server answers 204",
+      "status": "fail",
+      "attempts": [
+        "failed",
+        "failed",
+        "failed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "forbidCodes": [
+      "run.timeout",
+      "run.reportMissing",
+      "file.error",
+      "source.changed"
+    ]
+  },
+  "derivedSuccess": false
+}

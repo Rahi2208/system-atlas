@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "todo-clean",
+    "stack": {
+      "frontend": "react",
+      "backend": "express"
+    }
+  },
+  "nodes": [
+    {
+      "id": "client:client/src/App.jsx#App",
+      "title": "App",
+      "file": "client/src/App.jsx:4",
+      "kind": "client",
+      "tier": 0,
+      "order": 0,
+      "module": "client"
+    },
+    {
+      "id": "client:client/src/TodoList.jsx#TodoList",
+      "title": "TodoList",
+      "file": "client/src/TodoList.jsx:4",
+      "kind": "client",
+      "tier": 0,
+      "order": 1,
+      "module": "client"
+    },
+    {
+      "id": "client:client/src/api.js#getTodos",
+      "title": "getTodos()",
+      "file": "client/src/api.js:3",
+      "kind": "client",
+      "tier": 0,
+      "order": 2,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    },
+    {
+      "id": "client:client/src/api.js#addTodo",
+      "title": "addTodo()",
+      "file": "client/src/api.js:8",
+      "kind": "client",
+      "tier": 0,
+      "order": 3,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    },
+    {
+      "id": "client:client/src/api.js#toggleTodo",
+      "title": "toggleTodo()",
+      "file": "client/src/api.js:13",
+      "kind": "client",
+      "tier": 0,
+      "order": 4,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    },
+    {
+      "id": "client:client/src/api.js#removeTodo",
+      "title": "removeTodo()",
+      "file": "client/src/api.js:22",
+      "kind": "client",
+      "tier": 0,
+      "order": 5,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    },
+    {
+      "id": "service:server/index.js#app",
+      "title": "Express app",
+      "file": "server/index.js:4",
+      "kind": "service",
+      "tier": 2,
+      "order": 0,
+      "module": "server"
+    },
+    {
+      "id": "route:GET /api/todos",
+      "title": "GET /api/todos",
+      "file": "server/routes.js:7",
+      "kind": "service",
+      "tier": 2,
+      "order": 1,
+      "module": "server",
+      "meta": {
+        "statuses": []
+      }
+    },
+    {
+      "id": "route:POST /api/todos",
+      "title": "POST /api/todos",
+      "file": "server/routes.js:11",
+      "kind": "service",
+      "tier": 2,
+      "order": 2,
+      "module": "server",
+      "meta": {
+        "statuses": [
+          201
+        ]
+      }
+    },
+    {
+      "id": "route:PUT /api/todos/:id",
+      "title": "PUT /api/todos/:id",
+      "file": "server/routes.js:17",
+      "kind": "service",
+      "tier": 2,
+      "order": 3,
+      "module": "server",
+      "meta": {
+        "statuses": [
+          404
+        ]
+      }
+    },
+    {
+      "id": "route:DELETE /api/todos/:id",
+      "title": "DELETE /api/todos/:id",
+      "file": "server/routes.js:27",
+      "kind": "service",
+      "tier": 2,
+      "order": 4,
+      "module": "server",
+      "meta": {
+        "statuses": []
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "request:GET /api/todos",
+      "kind": "request",
+      "name": "GET /api/todos",
+      "steps": [
+        {
+          "from": "client:client/src/TodoList.jsx#TodoList",
+          "to": "client:client/src/api.js#getTodos",
+          "label": "call"
+        },
+        {
+          "from": "client:client/src/api.js#getTodos",
+          "to": "service:server/index.js#app",
+          "label": "GET /api/todos"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:GET /api/todos",
+          "label": "route"
+        }
+      ]
+    },
+    {
+      "id": "request:POST /api/todos",
+      "kind": "request",
+      "name": "POST /api/todos",
+      "steps": [
+        {
+          "from": "client:client/src/TodoList.jsx#TodoList",
+          "to": "client:client/src/api.js#addTodo",
+          "label": "call"
+        },
+        {
+          "from": "client:client/src/api.js#addTodo",
+          "to": "service:server/index.js#app",
+          "label": "POST /api/todos"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:POST /api/todos",
+          "label": "route"
+        }
+      ]
+    },
+    {
+      "id": "request:PUT /api/todos/:id",
+      "kind": "request",
+      "name": "PUT /api/todos/:id",
+      "steps": [
+        {
+          "from": "client:client/src/TodoList.jsx#TodoList",
+          "to": "client:client/src/api.js#toggleTodo",
+          "label": "call"
+        },
+        {
+          "from": "client:client/src/api.js#toggleTodo",
+          "to": "service:server/index.js#app",
+          "label": "PUT /api/todos/:id"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:PUT /api/todos/:id",
+          "label": "route"
+        }
+      ]
+    },
+    {
+      "id": "request:DELETE /api/todos/:id",
+      "kind": "request",
+      "name": "DELETE /api/todos/:id",
+      "steps": [
+        {
+          "from": "client:client/src/TodoList.jsx#TodoList",
+          "to": "client:client/src/api.js#removeTodo",
+          "label": "call"
+        },
+        {
+          "from": "client:client/src/api.js#removeTodo",
+          "to": "service:server/index.js#app",
+          "label": "DELETE /api/todos/:id"
+        },
+        {
+          "from": "service:server/index.js#app",
+          "to": "route:DELETE /api/todos/:id",
+          "label": "route"
+        }
+      ]
+    },
+    {
+      "id": "render:App",
+      "kind": "render",
+      "name": "App",
+      "steps": [
+        {
+          "from": "client:client/src/App.jsx#App",
+          "to": "client:client/src/TodoList.jsx#TodoList",
+          "label": "render"
+        }
+      ]
+    }
+  ]
+}

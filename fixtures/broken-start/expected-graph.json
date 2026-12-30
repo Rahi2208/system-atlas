@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "broken-start",
+    "stack": {
+      "frontend": "react",
+      "backend": "express"
+    }
+  },
+  "nodes": [
+    {
+      "id": "client:client/src/App.jsx#App",
+      "title": "App",
+      "file": "client/src/App.jsx:4",
+      "kind": "client",
+      "tier": 0,
+      "order": 0,
+      "module": "client"
+    },
+    {
+      "id": "client:client/src/api.js#getNotes",
+      "title": "getNotes()",
+      "file": "client/src/api.js:1",
+      "kind": "client",
+      "tier": 0,
+      "order": 1,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    },
+    {
+      "id": "client:client/src/api.js#addNote",
+      "title": "addNote()",
+      "file": "client/src/api.js:6",
+      "kind": "client",
+      "tier": 0,
+      "order": 2,
+      "module": "client",
+      "meta": {
+        "parsesJson": true
+      }
+    }
+  ],
+  "flows": []
+}

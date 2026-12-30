@@ -1,0 +1,18 @@
+{
+  "_comment": "spec M2.2 row vitest-hang, timeoutMs 8000: timedOut true, run.timeout, returns well under 30 s, child gone. run.timeout args are NOT specified.",
+  "fixture": "vitest-hang",
+  "runner": "vitest",
+  "exitCode": null,
+  "isolation": "none",
+  "timedOut": true,
+  "diagnostics": {
+    "include": [
+      {
+        "code": "run.timeout",
+        "severity": "error"
+      }
+    ]
+  },
+  "derivedSuccess": false,
+  "maxElapsedMs": 30000
+}

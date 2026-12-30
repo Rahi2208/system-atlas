@@ -1,0 +1,44 @@
+{
+  "_comment": "spec M2.2 row vitest-noisy + test/noisy.test.js (20 MiB > default 5 MiB cap)",
+  "fixture": "vitest-noisy",
+  "runner": "vitest",
+  "exitCode": 0,
+  "isolation": "none",
+  "timedOut": false,
+  "truncated": true,
+  "totals": {
+    "files": 1,
+    "tests": 1,
+    "pass": 1,
+    "flaky": 0,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "file": "test/noisy.test.js",
+      "status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "id": "test/noisy.test.js::prints a lot",
+      "file": "test/noisy.test.js",
+      "fullName": "prints a lot",
+      "ancestors": [],
+      "title": "prints a lot",
+      "status": "pass",
+      "attempts": [
+        "passed"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "forbidSeverities": [
+      "warn",
+      "error"
+    ]
+  },
+  "derivedSuccess": true
+}
